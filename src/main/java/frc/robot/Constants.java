@@ -36,6 +36,8 @@ public final class Constants {
     // likelihood of tripping breakers or damaging CIM motors
     public static final int DRIVE_MOTOR_CURRENT_LIMIT = 50;
 
+    public static final double VELOCITY_BALANCE_KP = 0.08;
+
     public static final boolean LEFT_ENCODER_REVERSED = false;
     public static final boolean RIGHT_ENCODER_REVERSED = true;
 

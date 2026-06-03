@@ -272,4 +272,17 @@ public class CANDriveSubsystem extends SubsystemBase {
     odometry.update(
         this.getYaw(), leftEncoder.getPosition(), rightEncoder.getPosition());
   }
+
+  // this is to only help us to balence our velocity
+  public void velocityBalancedArcadeDrive(double xSpeed, double zRotation) {
+    if (zRotation == 0.0 && xSpeed != 0.0) {
+        double leftVel  = leftEncoder.getVelocity();   // m/s
+        double rightVel = rightEncoder.getVelocity();  // m/s
+        // If left is faster, apply negative rotation to slow it down
+        zRotation = -(leftVel - rightVel) * DriveConstants.VELOCITY_BALANCE_KP;
+    }
+    drive.arcadeDrive(xSpeed, zRotation);
 }
+}
+
+

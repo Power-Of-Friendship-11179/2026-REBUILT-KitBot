@@ -52,7 +52,7 @@ public class Drive extends Command {
       zRotation *= 0.75;
     }
     //driveSubsystem.gyroStabilizedArcadeDrive(xSpeed, zRotation);
-    driveSubsystem.arcadeDriveNormal(xSpeed, zRotation);
+    driveSubsystem.velocityBalancedArcadeDrive(xSpeed, zRotation);
   }
 
   // Called once the command ends or is interrupted.
